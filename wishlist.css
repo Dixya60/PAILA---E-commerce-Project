@@ -1,0 +1,256 @@
+
+/* ==============================
+   PAILA WISHLIST PAGE
+   ============================== */
+
+.wishlist-page {
+    color: #171717;
+    min-height: 100vh;
+}
+
+/* ==============================
+   NAVBAR
+   ============================== */
+
+.wishlist-page .shop-header {
+    background: #6b2f30;
+}
+
+.wishlist-page .shop-nav a,
+.wishlist-page .cart-button,
+.wishlist-page .cart-button span {
+    color: #f5f3ee !important;
+}
+
+
+.wishlist-page .shop-header .cart-button {
+    background-color: #6b2f30 !important;
+    color: #f5f3ee !important;
+    border: 1px solid #f5f3ee;
+}
+
+.wishlist-page .shop-header .cart-button span {
+    color: #f5f3ee !important;
+}
+
+/* BAG HOVER EFFECT */
+
+.wishlist-page .shop-header .cart-button {
+    transition: 0.3s ease;
+}
+
+.wishlist-page .shop-header .cart-button:hover {
+    background-color: #f5f3ee !important;
+    color: #6b2f30 !important;
+    border-color: #f5f3ee;
+}
+
+.wishlist-page .shop-header .cart-button:hover span {
+    color: #6b2f30 !important;
+}
+
+/* ==============================
+   WISHLIST CONTAINER
+   ============================== */
+
+.wishlist-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 40px;
+}
+
+.wishlist-container h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+    color: #171717;
+}
+
+.wishlist-subtitle {
+    text-align: center;
+    color: #777;
+    margin-top: 12px;
+    margin-bottom: 45px;
+    font-size: 14px;
+}
+
+/* ==============================
+   WISHLIST PRODUCTS
+   ============================== */
+
+.wishlist-items {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.wishlist-item {
+    background: #fff;
+    padding: 15px;
+    transition: 0.3s ease;
+}
+
+.wishlist-item img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.wishlist-item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 15px 0 8px;
+}
+
+.wishlist-item p {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+/* REMOVE BUTTON */
+
+.remove-wishlist {
+    border: 1px solid #171717;
+    background: transparent;
+    color: #171717;
+    padding: 10px 15px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.remove-wishlist:hover {
+    background: #171717;
+    color: #fff;
+}
+
+/* ==============================
+   EMPTY WISHLIST
+   ============================== */
+
+.empty-wishlist {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 70px 20px;
+    color: #777;
+    font-size: 15px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+
+@media (max-width: 900px) {
+    .wishlist-items {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .wishlist-container {
+        padding: 0 20px;
+        margin: 40px auto;
+    }
+
+    .wishlist-container h1 {
+        font-size: 26px;
+    }
+
+    .wishlist-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* WISHLIST PRODUCT CARDS */
+
+.wishlist-card {
+    background: #fff;
+    padding: 15px;
+    transition: 0.3s ease;
+}
+
+.wishlist-image {
+    width: 100%;
+    height: 230px;
+    background: #f5f3ee;
+    overflow: hidden;
+}
+
+.wishlist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.wishlist-details h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 15px 0 8px;
+}
+
+.wishlist-details p {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #6b2f30;
+    font-weight: bold;
+}
+
+/* EXPLORE SHOP BUTTON */
+
+.empty-wishlist a {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #6b2f30;
+    color: #f5f3ee;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    border: 1px solid #6b2f30;
+    transition: 0.3s ease;
+}
+
+.empty-wishlist a:hover {
+    background: #f5f3ee;
+    color: #6b2f30;
+}
+
+.empty-wishlist p {
+    margin-bottom: 35px;
+}
+
+/* SIZE SELECT */
+
+.wishlist-size {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    background: #fff;
+    font-size: 13px;
+}
+
+/* ADD TO BAG BUTTON */
+
+.add-wishlist-bag {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #6b2f30;
+    background: #6b2f30;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.add-wishlist-bag:hover {
+    background: #4b2022;
+}
