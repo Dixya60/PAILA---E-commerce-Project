@@ -276,3 +276,264 @@
   }
 
 }
+
+
+/* ======================================
+   CHECKOUT PAGE
+====================================== */
+
+.checkout-page .bag-layout {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 35px;
+}
+
+/* DELIVERY FORM */
+
+.checkout-page .bag-products {
+    background: #f5f3ee;
+    padding: 32px;
+}
+
+.checkout-page .bag-products h2 {
+    margin-bottom: 28px;
+}
+
+#checkoutForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#checkoutForm > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#checkoutForm label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+#checkoutForm input,
+#checkoutForm textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #ddd5d0;
+    background: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+#checkoutForm input {
+    height: 48px;
+}
+
+#checkoutForm textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+#checkoutForm input:focus,
+#checkoutForm textarea:focus {
+    border-color: #6b2f30;
+}
+
+/* ORDER SUMMARY */
+
+.checkout-page .bag-summary {
+    background: #f5f3ee;
+    padding: 30px;
+}
+
+.checkout-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.checkout-item img {
+    width: 85px;
+    height: 90px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.checkout-item h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.checkout-item p {
+    font-size: 12px;
+    color: #666;
+    margin: 5px 0;
+}
+
+.checkout-item p:last-child {
+    color: #6b2f30;
+    font-weight: bold;
+}
+
+.checkout-page .summary-row {
+    font-size: 15px;
+    margin-top: 22px;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .checkout-page .bag-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-page .bag-products,
+    .checkout-page .bag-summary {
+        padding: 22px;
+    }
+
+}
+
+
+
+/* ======================================
+   MY ORDERS PAGE
+====================================== */
+
+.my-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 950px;
+    margin: 40px auto;
+}
+
+.order-card {
+    background: #f5f3ee;
+    padding: 28px;
+    border: 1px solid #e5ded8;
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd5d0;
+}
+
+.order-card-header h2 {
+    font-size: 17px;
+    color: #6b2f30;
+    margin-bottom: 8px;
+}
+
+.order-card-header p {
+    font-size: 12px;
+    color: #777;
+}
+
+.order-card-header span {
+    background: #e8ded8;
+    color: #6b2f30;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.order-card-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding-top: 20px;
+}
+
+.order-card-details p {
+    font-size: 13px;
+    color: #555;
+}
+
+.order-card-details strong {
+    color: #171717;
+}
+
+@media (max-width: 600px) {
+    .order-card {
+        padding: 20px;
+    }
+
+    .order-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-card-details {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+
+
+/* ======================================
+   ORDERED PRODUCTS
+====================================== */
+
+.ordered-products {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd5d0;
+}
+
+.ordered-products h3 {
+    font-size: 15px;
+    margin-bottom: 18px;
+    color: #171717;
+}
+
+.ordered-product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5ded8;
+}
+
+.ordered-product:last-child {
+    border-bottom: none;
+}
+
+.ordered-product img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    background: #fff;
+    padding: 8px;
+}
+
+.ordered-product-info h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #171717;
+}
+
+.ordered-product-info p {
+    font-size: 12px;
+    color: #666;
+    margin: 6px 0;
+}
+
+@media (max-width: 600px) {
+    .ordered-product img {
+        width: 80px;
+        height: 80px;
+    }
+}

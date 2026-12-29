@@ -15,47 +15,56 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $user_id = (int) $_SESSION['user_id'];
+$product_id = $_POST['product_id'] ?? '';
 
+if (empty($product_id)) {
+    echo json_encode([
+        "success" => false,
+        "message" => "Product ID is required."
+    ]);
+    exit();
+}
+
+// Check whether product exists
+$check = $conn->prepare(
+    "SELECT id FROM products WHERE id = ?"
+);
+$check->bind_param("s", $product_id);
+$check->execute();
+
+$product = $check->get_result();
+
+if ($product->num_rows === 0) {
+    echo json_encode([
+        "success" => false,
+        "message" => "Product not found."
+    ]);
+    exit();
+}
+
+$check->close();
+
+// Add product to wishlist
 $sql = "
-    SELECT
-        products.id,
-        products.name,
-        products.price,
-        products.sale_price,
-        products.image
-    FROM wishlist
-    INNER JOIN products
-        ON wishlist.product_id = products.id
-    WHERE wishlist.user_id = ?
-    ORDER BY wishlist.created_at DESC
+    INSERT INTO wishlist (user_id, product_id)
+    VALUES (?, ?)
+    ON DUPLICATE KEY UPDATE product_id = VALUES(product_id)
 ";
 
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("i", $user_id);
-$stmt->execute();
+$stmt->bind_param("is", $user_id, $product_id);
 
-$result = $stmt->get_result();
-
-$items = [];
-
-while ($row = $result->fetch_assoc()) {
-
-    $price = ($row['sale_price'] !== null && $row['sale_price'] > 0)
-        ? (float) $row['sale_price']
-        : (float) $row['price'];
-
-    $items[] = [
-        "id" => $row['id'],
-        "name" => $row['name'],
-        "price" => $price,
-        "image" => $row['image']
-    ];
+if ($stmt->execute()) {
+    echo json_encode([
+        "success" => true,
+        "message" => "Product added to Wishlist."
+    ]);
+} else {
+    echo json_encode([
+        "success" => false,
+        "message" => "Unable to add product."
+    ]);
 }
-
-echo json_encode([
-    "success" => true,
-    "items" => $items
-]);
 
 $stmt->close();
 $conn->close();

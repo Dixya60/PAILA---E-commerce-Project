@@ -70,6 +70,14 @@ while ($row = $result->fetch_assoc()) {
                 <span class="icon">🛒</span>
             </a>
 
+            <!-- MY ORDERS -->
+            <a href="my_orders.php"
+            class="nav-icon"
+            data-tooltip="My Orders"
+            onclick="return checkHomeLogin('orders');">
+                <span class="icon">📦</span>
+            </a>
+
             <!-- ACCOUNT -->
             <div class="account-container">
 

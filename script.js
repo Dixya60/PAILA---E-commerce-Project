@@ -1,3 +1,4 @@
+
 // ========================================
 // PAILA LOGIN CHECK
 // ========================================
@@ -16,6 +17,9 @@ function checkHomeLogin(action) {
     else if (action === "bag") {
         message = "Please log in first to access your Bag.\n\nDo you want to go to the login page?";
     }
+    else if (action === "orders") {
+        message = "Please log in first to access your Orders.\n\nDo you want to go to the login page?";
+    }
 
     if (confirm(message)) {
         window.location.href = "login.php";
@@ -23,7 +27,6 @@ function checkHomeLogin(action) {
 
     return false;
 }
-
 
 // ========================================
 // PAILA ACCOUNT MENU
@@ -282,3 +285,5 @@ document.addEventListener("DOMContentLoaded", function () {
     loadHomeWishlist();
 
 });
+ 
+
