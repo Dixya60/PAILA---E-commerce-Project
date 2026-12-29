@@ -1,4 +1,18 @@
 
+<?php
+session_start();
+
+require_once __DIR__ . '/config/database.php';
+
+// Check whether the user is logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+
+$user_id = $_SESSION['user_id'];
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,10 +27,9 @@
 
 <body class="shop-page bag-page">
 
-  <!-- SAME NAVBAR AS SHOP PAGE -->
   <header class="shop-header">
 
-    <a href="index.html" class="shop-logo">
+    <a href="index.php" class="shop-logo">
       <img src="Images/Logo.png" alt="PAILA">
     </a>
 
@@ -27,15 +40,16 @@
     </nav>
 
     <div class="nav-actions">
+
         <a href="wishlist.php" class="cart-button active">
             ♡
         </a>
 
         <a href="bag.php" class="cart-button">
-        BAG (<span id="cartCount">0</span>)
+            BAG (<span id="cartCount">0</span>)
         </a>
 
-     </div>
+    </div>
 
   </header>
 
@@ -93,6 +107,10 @@
     <p>PAILA — Style in Every Step</p>
     <p>© 2026 PAILA. All rights reserved.</p>
   </footer>
+
+  <script>
+    window.PAILA_USER_ID = <?php echo json_encode((int)$user_id); ?>;
+  </script>
 
   <script src="bag.js"></script>
 

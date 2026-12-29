@@ -1,3 +1,37 @@
+<?php
+session_start();
+
+require_once __DIR__ . '/config/database.php';
+
+$sql = "SELECT * FROM products ORDER BY created_at DESC";
+$result = $conn->query($sql);
+
+if (!$result) {
+    die("Product loading failed: " . $conn->error);
+}
+
+$products = [];
+
+while ($row = $result->fetch_assoc()) {
+    $products[] = $row;
+}
+
+$productData = array_map(function ($product) {
+    return [
+        "id" => $product["id"],
+        "name" => $product["name"],
+        "category" => $product["category"],
+        "price" => (float) $product["price"],
+        "salePrice" => $product["sale_price"] !== null
+            ? (float) $product["sale_price"]
+            : null,
+        "image" => $product["image"],
+        "backImage" => $product["back_image"],
+        "description" => $product["description"]
+    ];
+}, $products);
+?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -23,14 +57,23 @@
     </nav>
 
     <div class="nav-actions">
-        <a href="wishlist.php" class="cart-button">
-            ♡
-        </a>
 
-        <a href="bag.php" class="cart-button">
-            BAG (<span id="cartCount">0</span>)
-        </a>
-    </div>
+    <a href="wishlist.php"
+       class="cart-button"
+       onclick="return checkLogin('wishlist');">
+        ♡
+    </a>
+
+    <a href="bag.php"
+       class="cart-button"
+       onclick="return checkLogin('bag');">
+        BAG
+        <?php if (isset($_SESSION['user_id'])): ?>
+            (<span id="cartCount">0</span>)
+        <?php endif; ?>
+    </a>
+
+</div>
 
 </header>
 
@@ -130,6 +173,43 @@
     <p>PAILA — Style in Every Step</p>
     <p>© 2026 PAILA. All rights reserved.</p>
   </footer>
+
+ <script>
+    window.PAILA_PRODUCTS = <?php
+        echo json_encode(
+            $productData,
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+        );
+    ?>;
+
+    window.PAILA_LOGGED_IN = <?php
+        echo isset($_SESSION['user_id']) ? 'true' : 'false';
+    ?>;
+
+    function checkLogin(action) {
+
+        if (window.PAILA_LOGGED_IN) {
+            return true;
+        }
+
+        let message = "";
+
+        if (action === "wishlist") {
+            message = "Please log in first to access your Wishlist.\n\nDo you want to go to the login page?";
+        } 
+        else if (action === "bag") {
+            message = "Please log in first to access your Bag.\n\nDo you want to go to the login page?";
+        }
+
+        if (confirm(message)) {
+            window.location.href = "login.php";
+        }
+
+        return false;
+    }
+</script>
+
+<script src="shop.js"></script>
 
   <script src="shop.js"></script>
 </body>

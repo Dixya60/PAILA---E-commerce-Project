@@ -1,3 +1,82 @@
+
+<?php
+require_once __DIR__ . '/config/database.php';
+
+$error = "";
+$success = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $full_name = trim($_POST["full_name"]);
+    $username = trim($_POST["username"]);
+    $email = trim($_POST["email"]);
+    $password = $_POST["password"];
+    $confirm_password = $_POST["confirm_password"];
+
+    // Check whether passwords match
+    if ($password !== $confirm_password) {
+
+        $error = "Passwords do not match.";
+
+    } else {
+
+        // Check whether email or username already exists
+        $check = $conn->prepare(
+            "SELECT email, username FROM users WHERE email = ? OR username = ?"
+        );
+
+        $check->bind_param("ss", $email, $username);
+        $check->execute();
+
+        $result = $check->get_result();
+
+        if ($result->num_rows > 0) {
+
+            $existingUser = $result->fetch_assoc();
+
+            if ($existingUser["email"] === $email) {
+                $error = "This email is already registered.";
+            } else {
+                $error = "This username is already taken.";
+            }
+
+        } else {
+
+            // Securely hash the password
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+
+            // Insert new user into database
+            $insert = $conn->prepare(
+                "INSERT INTO users (full_name, email, username, password)
+                 VALUES (?, ?, ?, ?)"
+            );
+
+            $insert->bind_param(
+                "ssss",
+                $full_name,
+                $email,
+                $username,
+                $hashed_password
+            );
+
+            if ($insert->execute()) {
+
+                $success = "Account created successfully! You can now log in.";
+
+            } else {
+
+                $error = "Registration failed. Please try again.";
+
+            }
+
+            $insert->close();
+        }
+
+        $check->close();
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -70,14 +149,28 @@
 
                 <h1>REGISTER</h1>
 
-                <form class="register-form">
+                <?php if ($error !== ""): ?>
+                    <p style="color: red; font-size: 13px; margin-bottom: 15px;">
+                        <?php echo htmlspecialchars($error); ?>
+                    </p>
+                <?php endif; ?>
+
+                <?php if ($success !== ""): ?>
+                    <p style="color: green; font-size: 13px; margin-bottom: 15px;">
+                        <?php echo htmlspecialchars($success); ?>
+                        <a href="login.php">Login here</a>
+                    </p>
+                <?php endif; ?>
+
+                <form class="register-form" method="POST" action="">
 
                     <label for="fullname">FULL NAME</label>
 
                     <input type="text"
                            id="fullname"
-                           name="fullname"
+                           name="full_name"
                            placeholder="Enter your full name"
+                           value="<?php echo htmlspecialchars($_POST['full_name'] ?? ''); ?>"
                            required>
 
 
@@ -87,6 +180,7 @@
                            id="username"
                            name="username"
                            placeholder="Choose a username"
+                           value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>"
                            required>
 
 
@@ -96,6 +190,7 @@
                            id="email"
                            name="email"
                            placeholder="Enter your email"
+                           value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>"
                            required>
 
 
@@ -112,7 +207,7 @@
 
                     <input type="password"
                            id="confirm-password"
-                           name="confirm-password"
+                           name="confirm_password"
                            placeholder="Confirm your password"
                            required>
 
@@ -138,5 +233,4 @@
     <script src="script.js"></script>
 
 </body>
-
 </html>

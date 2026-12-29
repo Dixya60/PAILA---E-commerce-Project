@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -49,8 +53,18 @@
                 </button>
 
                 <div class="account-menu" id="accountMenu">
-                    <a href="login.php">Login</a>
-                    <a href="register.php">Register</a>
+
+                    <?php if (isset($_SESSION['user_id'])): ?>
+
+                        <a href="logout.php">Logout</a>
+
+                    <?php else: ?>
+
+                        <a href="login.php">Login</a>
+                        <a href="register.php">Register</a>
+
+                    <?php endif; ?>
+
                 </div>
 
             </div>

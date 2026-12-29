@@ -2,130 +2,33 @@
 console.log("PAILA SHOP JS IS LOADED");
 
 // ======================================
-// 1. PRODUCT DATA
+// 1. PRODUCT DATA FROM DATABASE
 // ======================================
 
-const products = [
-  // SNEAKERS
-  {
-    id: "ridge", name: "RIDGE", category: "Sneakers",
-    price: 4500, salePrice: 4000,
-    image: "Images/Products/sneaker_front.png",
-    backImage: "Images/Products/sneaker_back.png",
-    description: "A sporty sneaker for everyday wear."
-  },
-  {
-    id: "red", name: "RED", category: "Sneakers",
-    price: 4200, salePrice: 3570,
-    image: "Images/Products/redsneaker_front.png",
-    backImage: "Images/Products/redsneaker_back.png",
-    description: "A bold sneaker for a sporty everyday look."
-  },
-  {
-    id: "motion", name: "MOTION", category: "Sneakers",
-    price: 3900, salePrice: null,
-    image: "Images/Products/Puma_front.png",
-    backImage: "Images/Products/Puma_back.png",
-    description: "A versatile sneaker for casual outfits."
-  },
-  {
-    id: "urbanx", name: "URBAN X", category: "Sneakers",
-    price: 3500, salePrice: 2975,
-    image: "Images/Products/ATR_front.png",
-    backImage: "Images/Products/ATR_back.png",
-    description: "A modern sneaker for daily activities."
-  },
+const products = window.PAILA_PRODUCTS || [];
 
-  // CASUAL SHOES
-  {
-    id: "comfy", name: "COMFY", category: "Casual Shoes",
-    price: 2500, salePrice: 2200,
-    image: "Images/Products/crocks_front.png",
-    backImage: "Images/Products/crocks_back.png",
-    description: "A simple casual shoe for everyday use."
-  },
-  {
-    id: "classic", name: "CLASSIC", category: "Casual Shoes",
-    price: 4800, salePrice: null,
-    image: "Images/Products/brown_front.png",
-    backImage: "Images/Products/brown_back.png",
-    description: "A timeless shoe with a classic look."
-  },
-  {
-    id: "citywalk", name: "CITY WALK", category: "Casual Shoes",
-    price: 2800, salePrice: 2380,
-    image: "Images/Products/mensscandal_front.png",
-    backImage: "Images/Products/mensscandal_back.png",
-    description: "A casual style for everyday outings."
-  },
-  {
-    id: "urban", name: "URBAN", category: "Casual Shoes",
-    price: 3200, salePrice: null,
-    image: "Images/Products/redboot_front.png",
-    backImage: "Images/Products/redboot_back.png",
-    description: "A clean, versatile casual shoe."
-  },
+function requireLogin(action) {
 
-  // FLATS & EVERYDAY
-  {
-    id: "ease", name: "EASE", category: "Flats & Everyday",
-    price: 1800, salePrice: 1500,
-    image: "Images/Products/flatheel_front.png",
-    backImage: "Images/Products/flatheel_back.png",
-    description: "An easy-to-style flat for everyday wear."
-  },
-  {
-    id: "softstep", name: "SOFT STEP", category: "Flats & Everyday",
-    price: 2000, salePrice: null,
-    image: "Images/Products/supersoft_front.png",
-    backImage: "Images/Products/supersoft_back.png",
-    description: "A simple flat for relaxed daily outfits."
-  },
-  {
-    id: "breeze", name: "BREEZE", category: "Flats & Everyday",
-    price: 2200, salePrice: 1870,
-    image: "Images/Products/office_front.png",
-    backImage: "Images/Products/office_back.png",
-    description: "A versatile flat with an easy everyday style."
-  },
-  {
-    id: "daylight", name: "DAYLIGHT", category: "Flats & Everyday",
-    price: 1900, salePrice: null,
-    image: "Images/Products/action_front.png",
-    backImage: "Images/Products/action_back.png",
-    description: "A simple flat that pairs with everyday outfits."
-  },
+    if (window.PAILA_LOGGED_IN) {
+        return true;
+    }
 
-  // HEELS
-  {
-    id: "elegance", name: "ELEGANCE", category: "Heels",
-    price: 3800, salePrice: 3300,
-    image: "Images/Products/black_heels_front.png",
-    backImage: "Images/Products/black_heels_back.png",
-    description: "An elegant heel for special occasions."
-  },
-  {
-    id: "grace", name: "GRACE", category: "Heels",
-    price: 4200, salePrice: null,
-    image: "Images/Products/womenformal_front.png",
-    backImage: "Images/Products/womenformal_back.png",
-    description: "A classic heel for a polished look."
-  },
-  {
-    id: "luna", name: "LUNA", category: "Heels",
-    price: 3500, salePrice: 2975,
-    image: "Images/Products/cherry_red_heel_front.png",
-    backImage: "Images/Products/cherry_red_heel_back.png",
-    description: "A stylish heel for parties and celebrations."
-  },
-  {
-    id: "belle", name: "BELLE", category: "Heels",
-    price: 3900, salePrice: null,
-    image: "Images/Products/transparent_heels_front.png",
-    backImage: "Images/Products/transparent_heels_back.png",
-    description: "A dressy heel for special occasions."
-  }
-];
+    let message = "";
+
+    if (action === "wishlist") {
+        message = "Please log in to add products to your Wishlist.\n\nDo you want to go to the login page?";
+    } else if (action === "cart") {
+        message = "Please log in to add products to your Bag.\n\nDo you want to go to the login page?";
+    }
+
+    if (confirm(message)) {
+        window.location.href = "login.php";
+    }
+
+    return false;
+}
+
+console.log("Products loaded:", products.length);
 
 
 // ======================================
@@ -166,8 +69,7 @@ let selectedProduct = null;
 let selectedSize = null;
 
 let cart = JSON.parse(localStorage.getItem("pailaCart")) || [];
-
-let wishlist = JSON.parse(localStorage.getItem("pailaWishlist")) || [];
+let wishlist = [];
 
 
 // ======================================
@@ -175,19 +77,20 @@ let wishlist = JSON.parse(localStorage.getItem("pailaWishlist")) || [];
 // ======================================
 
 function getPrice(product) {
-  return product.salePrice || product.price;
+    return product.salePrice || product.price;
 }
 
 function getDiscount(product) {
-  if (!product.salePrice) return 0;
 
-  return Math.round(
-    ((product.price - product.salePrice) / product.price) * 100
-  );
+    if (!product.salePrice) return 0;
+
+    return Math.round(
+        ((product.price - product.salePrice) / product.price) * 100
+    );
 }
 
 function formatPrice(price) {
-  return "Rs. " + price.toLocaleString("en-IN");
+    return "Rs. " + Number(price).toLocaleString("en-IN");
 }
 
 
@@ -197,121 +100,118 @@ function formatPrice(price) {
 
 function renderProducts(productList = products) {
 
-  if (!productSections) {
-    console.error("Product container not found!");
-    return;
-  }
+    if (!productSections) return;
 
-  productSections.innerHTML = "";
+    productSections.innerHTML = "";
 
-  const categories = [
-    "Sneakers",
-    "Casual Shoes",
-    "Flats & Everyday",
-    "Heels"
-  ];
+    const categories = [
+        "Sneakers",
+        "Casual Shoes",
+        "Flats & Everyday",
+        "Heels"
+    ];
 
-  categories.forEach(category => {
+    categories.forEach(category => {
 
-    const categoryProducts = productList.filter(
-      product => product.category === category
-    );
+        const categoryProducts = productList.filter(
+            product => product.category === category
+        );
 
-    if (categoryProducts.length === 0) return;
+        if (categoryProducts.length === 0) return;
 
-    const section = document.createElement("section");
-    section.className = "product-section";
+        const section = document.createElement("section");
+        section.className = "product-section";
 
-    section.innerHTML = `
-      <div class="category-heading">
-        <h2>${category}</h2>
-        <span>${categoryProducts.length} Products</span>
-      </div>
+        section.innerHTML = `
+            <div class="category-heading">
+                <h2>${category}</h2>
+                <span>${categoryProducts.length} Products</span>
+            </div>
 
-      <div class="product-grid">
+            <div class="product-grid">
 
-        ${categoryProducts.map(product => {
+                ${categoryProducts.map(product => {
 
-          const discount = getDiscount(product);
+                    const discount = getDiscount(product);
 
-          const isSaved = wishlist.some(
-            item => item.id === product.id
-          );
+                    const isSaved = wishlist.some(
+                        item => item.id == product.id
+                    );
 
-          return `
-            <article class="product-card" data-id="${product.id}">
+                    return `
+                        <article class="product-card" data-id="${product.id}">
 
-              <div class="product-image-box">
+                            <div class="product-image-box">
 
-                <button
-                  class="wishlist-icon ${isSaved ? "saved" : ""}"
-                  type="button"
-                  data-id="${product.id}"
-                  aria-label="${isSaved ? "Remove from" : "Add to"} wishlist"
-                >
-                  ${isSaved ? "♥" : "♡"}
-                </button>
+                                <button
+                                    class="wishlist-icon ${isSaved ? "saved" : ""}"
+                                    type="button"
+                                    data-id="${product.id}"
+                                    aria-label="${isSaved ? "Remove from" : "Add to"} wishlist"
+                                >
+                                    ${isSaved ? "♥" : "♡"}
+                                </button>
 
-                ${discount > 0 ? `
-                  <span class="sale-badge">${discount}% OFF</span>
-                ` : ""}
+                                ${discount > 0 ? `
+                                    <span class="sale-badge">${discount}% OFF</span>
+                                ` : ""}
 
-                <img
-                  src="${product.image}"
-                  alt="${product.name}"
-                  loading="lazy"
-                  onerror="this.style.display='none';"
-                >
+                                <img
+                                    src="${product.image}"
+                                    alt="${product.name}"
+                                    loading="lazy"
+                                    onerror="this.style.display='none';"
+                                >
 
-                <button class="view-details" type="button">
-                  VIEW DETAILS
-                </button>
+                                <button class="view-details" type="button">
+                                    VIEW DETAILS
+                                </button>
 
-              </div>
+                            </div>
 
-              <div class="product-details">
+                            <div class="product-details">
 
-                <h3>${product.name}</h3>
+                                <h3>${product.name}</h3>
 
-                <p class="product-category">
-                  ${product.category}
-                </p>
+                                <p class="product-category">
+                                    ${product.category}
+                                </p>
 
-                <div class="product-price">
+                                <div class="product-price">
 
-                  <span class="current-price">
-                    ${formatPrice(getPrice(product))}
-                  </span>
+                                    <span class="current-price">
+                                        ${formatPrice(getPrice(product))}
+                                    </span>
 
-                  ${discount > 0 ? `
-                    <span class="old-price">
-                      ${formatPrice(product.price)}
-                    </span>
+                                    ${discount > 0 ? `
+                                        <span class="old-price">
+                                            ${formatPrice(product.price)}
+                                        </span>
 
-                    <span class="discount-text">
-                      ${discount}% OFF
-                    </span>
-                  ` : ""}
+                                        <span class="discount-text">
+                                            ${discount}% OFF
+                                        </span>
+                                    ` : ""}
 
-                </div>
+                                </div>
 
-              </div>
+                            </div>
 
-            </article>
-          `;
+                        </article>
+                    `;
 
-        }).join("")}
+                }).join("")}
 
-      </div>
-    `;
+            </div>
+        `;
 
-    productSections.appendChild(section);
+        productSections.appendChild(section);
 
-  });
+    });
 
-  if (productTotal) {
-    productTotal.textContent = `${productList.length} products`;
-  }
+    if (productTotal) {
+        productTotal.textContent = `${productList.length} products`;
+    }
 }
 
 
@@ -321,522 +221,598 @@ function renderProducts(productList = products) {
 
 function sortProductList() {
 
-  const sortedProducts = [...products];
+    const sortedProducts = [...products];
 
-  const sortValue = sortProducts ? sortProducts.value : "featured";
+    const sortValue = sortProducts ? sortProducts.value : "featured";
 
-  if (sortValue === "low") {
-    sortedProducts.sort((a, b) => getPrice(a) - getPrice(b));
-  }
+    if (sortValue === "low") {
+        sortedProducts.sort((a, b) => getPrice(a) - getPrice(b));
+    }
 
-  else if (sortValue === "high") {
-    sortedProducts.sort((a, b) => getPrice(b) - getPrice(a));
-  }
+    else if (sortValue === "high") {
+        sortedProducts.sort((a, b) => getPrice(b) - getPrice(a));
+    }
 
-  else if (sortValue === "discount") {
-    sortedProducts.sort((a, b) => getDiscount(b) - getDiscount(a));
-  }
+    else if (sortValue === "discount") {
+        sortedProducts.sort((a, b) => getDiscount(b) - getDiscount(a));
+    }
 
-  renderProducts(sortedProducts);
+    renderProducts(sortedProducts);
 }
 
 if (sortProducts) {
-  sortProducts.addEventListener("change", sortProductList);
+    sortProducts.addEventListener("change", sortProductList);
 }
 
 
 // ======================================
-// 7. OPEN PRODUCT DETAILS
+// 7. LOAD WISHLIST FROM MYSQL
+// ======================================
+
+async function loadWishlist() {
+
+    if (!window.PAILA_LOGGED_IN) {
+
+        wishlist = [];
+        sortProductList();
+        return;
+    }
+
+    try {
+
+        const response = await fetch("get_wishlist.php");
+        const result = await response.json();
+
+        if (result.success) {
+            wishlist = result.items || [];
+        } else {
+            wishlist = [];
+            console.error(result.message);
+        }
+
+    } catch (error) {
+
+        console.error("Wishlist loading error:", error);
+        wishlist = [];
+
+    }
+
+    sortProductList();
+}
+
+
+// ======================================
+// 8. OPEN PRODUCT DETAILS
 // ======================================
 
 function openProductDetails(productId) {
 
-  selectedProduct = products.find(
-    product => product.id === productId
-  );
-
-  if (!selectedProduct || !productOverlay) {
-    console.error("Product popup or product not found!");
-    return;
-  }
-
-  selectedSize = null;
-
-  detailImage.src = selectedProduct.image;
-  detailImage.alt = selectedProduct.name;
-
-  if (imageError) {
-    imageError.style.display = "none";
-  }
-
-  detailImage.onerror = function () {
-    if (imageError) {
-      imageError.style.display = "block";
-    }
-  };
-
-  detailCategory.textContent = selectedProduct.category;
-  detailName.textContent = selectedProduct.name;
-  detailDescription.textContent = selectedProduct.description;
-
-  const discount = getDiscount(selectedProduct);
-
-  if (selectedProduct.salePrice) {
-
-    detailPrice.innerHTML = `
-      <span class="current-price">
-        ${formatPrice(selectedProduct.salePrice)}
-      </span>
-
-      <span class="old-price">
-        ${formatPrice(selectedProduct.price)}
-      </span>
-
-      <span class="discount-text">
-        ${discount}% OFF
-      </span>
-    `;
-
-    if (detailSale) {
-      detailSale.textContent = `${discount}% OFF`;
-      detailSale.style.display = "block";
-    }
-
-  } else {
-
-    detailPrice.innerHTML = `
-      <span class="current-price">
-        ${formatPrice(selectedProduct.price)}
-      </span>
-    `;
-
-    if (detailSale) {
-      detailSale.style.display = "none";
-    }
-
-  }
-
-  if (quantity) {
-    quantity.value = 1;
-  }
-
-  if (selectionError) {
-    selectionError.textContent = "";
-  }
-
-  document.querySelectorAll(".view-button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.view === "front"
+    selectedProduct = products.find(
+        product => product.id == productId
     );
-  });
 
-  displaySizes();
+    if (!selectedProduct || !productOverlay) return;
 
-  productOverlay.classList.add("open");
+    selectedSize = null;
+
+    detailImage.src = selectedProduct.image;
+    detailImage.alt = selectedProduct.name;
+
+    if (imageError) {
+        imageError.style.display = "none";
+    }
+
+    detailImage.onerror = function () {
+        if (imageError) {
+            imageError.style.display = "block";
+        }
+    };
+
+    detailCategory.textContent = selectedProduct.category;
+    detailName.textContent = selectedProduct.name;
+    detailDescription.textContent = selectedProduct.description;
+
+    const discount = getDiscount(selectedProduct);
+
+    if (selectedProduct.salePrice) {
+
+        detailPrice.innerHTML = `
+            <span class="current-price">
+                ${formatPrice(selectedProduct.salePrice)}
+            </span>
+
+            <span class="old-price">
+                ${formatPrice(selectedProduct.price)}
+            </span>
+
+            <span class="discount-text">
+                ${discount}% OFF
+            </span>
+        `;
+
+        if (detailSale) {
+            detailSale.textContent = `${discount}% OFF`;
+            detailSale.style.display = "block";
+        }
+
+    } else {
+
+        detailPrice.innerHTML = `
+            <span class="current-price">
+                ${formatPrice(selectedProduct.price)}
+            </span>
+        `;
+
+        if (detailSale) {
+            detailSale.style.display = "none";
+        }
+
+    }
+
+    if (quantity) quantity.value = 1;
+
+    if (selectionError) {
+        selectionError.textContent = "";
+    }
+
+    document.querySelectorAll(".view-button").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.view === "front"
+        );
+
+    });
+
+    displaySizes();
+
+    productOverlay.classList.add("open");
 }
 
 
 // ======================================
-// 8. FRONT AND BACK IMAGE SWITCHING
+// 9. FRONT AND BACK IMAGE SWITCHING
 // ======================================
 
 function changeProductView(view) {
 
-  if (!selectedProduct || !detailImage) return;
+    if (!selectedProduct || !detailImage) return;
 
-  if (view === "front") {
-    detailImage.src = selectedProduct.image;
-  }
+    if (view === "front") {
+        detailImage.src = selectedProduct.image;
+    } else if (view === "back") {
+        detailImage.src = selectedProduct.backImage;
+    }
 
-  else if (view === "back") {
-    detailImage.src = selectedProduct.backImage;
-  }
+    if (imageError) {
+        imageError.style.display = "none";
+    }
 
-  if (imageError) {
-    imageError.style.display = "none";
-  }
+    document.querySelectorAll(".view-button").forEach(button => {
 
-  document.querySelectorAll(".view-button").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.view === view
+        );
 
-    button.classList.toggle(
-      "active",
-      button.dataset.view === view
-    );
-
-  });
+    });
 
 }
 
 document.querySelectorAll(".view-button").forEach(button => {
 
-  button.addEventListener("click", function () {
-    changeProductView(this.dataset.view);
-  });
+    button.addEventListener("click", function () {
+        changeProductView(this.dataset.view);
+    });
 
 });
 
 
 // ======================================
-// 9. DISPLAY SHOE SIZES
+// 10. DISPLAY SHOE SIZES
 // ======================================
 
 function displaySizes() {
 
-  if (!sizeOptions) return;
+    if (!sizeOptions) return;
 
-  const sizes = [36, 37, 38, 39, 40, 41, 42];
+    const sizes = [36, 37, 38, 39, 40, 41, 42];
 
-  sizeOptions.innerHTML = sizes.map(size => `
-    <button
-      type="button"
-      class="size-choice"
-      data-size="${size}">
-      ${size}
-    </button>
-  `).join("");
+    sizeOptions.innerHTML = sizes.map(size => `
+        <button
+            type="button"
+            class="size-choice"
+            data-size="${size}">
+            ${size}
+        </button>
+    `).join("");
 
 }
 
 
 // ======================================
-// 10. SELECT SHOE SIZE
+// 11. SELECT SHOE SIZE
 // ======================================
 
 if (sizeOptions) {
 
-  sizeOptions.addEventListener("click", function (event) {
+    sizeOptions.addEventListener("click", function (event) {
 
-    const button = event.target.closest(".size-choice");
+        const button = event.target.closest(".size-choice");
 
-    if (!button) return;
+        if (!button) return;
 
-    selectedSize = button.dataset.size;
+        selectedSize = button.dataset.size;
 
-    document.querySelectorAll(".size-choice").forEach(sizeButton => {
-      sizeButton.classList.remove("selected");
+        document.querySelectorAll(".size-choice").forEach(sizeButton => {
+            sizeButton.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        if (selectionError) {
+            selectionError.textContent = "";
+        }
+
     });
-
-    button.classList.add("selected");
-
-    if (selectionError) {
-      selectionError.textContent = "";
-    }
-
-  });
 
 }
 
 
 // ======================================
-// 11. CLOSE PRODUCT DETAILS
+// 12. CLOSE PRODUCT DETAILS
 // ======================================
 
 function closeProductDetails() {
 
-  if (productOverlay) {
-    productOverlay.classList.remove("open");
-  }
+    if (productOverlay) {
+        productOverlay.classList.remove("open");
+    }
 
 }
 
 if (closeProduct) {
-  closeProduct.addEventListener("click", closeProductDetails);
+    closeProduct.addEventListener("click", closeProductDetails);
 }
 
 if (productOverlay) {
 
-  productOverlay.addEventListener("click", function (event) {
+    productOverlay.addEventListener("click", function (event) {
 
-    if (event.target === productOverlay) {
-      closeProductDetails();
-    }
+        if (event.target === productOverlay) {
+            closeProductDetails();
+        }
 
-  });
+    });
 
 }
 
 
 // ======================================
-// 12. ADD TO CART
+// 13. ADD TO BAG (MYSQL)
 // ======================================
 
 if (addToCart) {
 
-  addToCart.addEventListener("click", function () {
+    addToCart.addEventListener("click", async function () {
 
-    if (!selectedProduct) return;
+        if (!requireLogin("cart")) return;
 
-    if (!selectedSize) {
+        if (!selectedProduct) return;
 
-      if (selectionError) {
-        selectionError.textContent = "Please select a shoe size.";
-      }
+        if (!selectedSize) {
 
-      return;
-    }
+            if (selectionError) {
+                selectionError.textContent = "Please select a shoe size.";
+            }
 
-    const selectedQuantity = Number(quantity.value);
+            return;
+        }
 
-    if (!Number.isInteger(selectedQuantity) || selectedQuantity < 1) {
+        const selectedQuantity = Number(quantity.value);
 
-      if (selectionError) {
-        selectionError.textContent = "Please enter a valid quantity.";
-      }
+        if (!Number.isInteger(selectedQuantity) ||
+            selectedQuantity < 1 ||
+            selectedQuantity > 99) {
 
-      return;
-    }
+            if (selectionError) {
+                selectionError.textContent = "Please enter a valid quantity.";
+            }
 
-    const existingItem = cart.find(item =>
-      item.id === selectedProduct.id &&
-      item.size === selectedSize
-    );
+            return;
+        }
 
-    if (existingItem) {
+        try {
 
-      existingItem.quantity += selectedQuantity;
+            const formData = new FormData();
 
-    } else {
+            formData.append("product_id", selectedProduct.id);
+            formData.append("size", selectedSize);
+            formData.append("quantity", selectedQuantity);
 
-      cart.push({
-        id: selectedProduct.id,
-        name: selectedProduct.name,
-        price: getPrice(selectedProduct),
-        image: selectedProduct.image,
-        size: selectedSize,
-        quantity: selectedQuantity
-      });
+            const response = await fetch("add_to_cart.php", {
+                method: "POST",
+                body: formData
+            });
 
-    }
+            const result = await response.json();
 
-    updateCart();
-    closeProductDetails();
+            if (result.success) {
 
-    alert("Product added to your bag!");
+                closeProductDetails();
 
-  });
+                alert("Product added to your bag!");
+
+            } else {
+
+                alert(result.message);
+
+            }
+
+        } catch (error) {
+
+            console.error("Bag error:", error);
+            alert("Something went wrong. Please try again.");
+
+        }
+
+    });
 
 }
 
 
 // ======================================
-// 13. UPDATE CART
+// 14. UPDATE BAG (EXISTING DEMO OVERLAY)
 // ======================================
 
 function updateCart() {
 
-  localStorage.setItem("pailaCart", JSON.stringify(cart));
+    localStorage.setItem("pailaCart", JSON.stringify(cart));
 
-  if (!cartItems || !cartTotal || !cartCount) return;
+    if (!cartItems || !cartTotal || !cartCount) return;
 
-  const totalQuantity = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+    const totalQuantity = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
 
-  const totalPrice = cart.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  );
+    const totalPrice = cart.reduce(
+        (total, item) => total + item.price * item.quantity,
+        0
+    );
 
-  cartCount.textContent = totalQuantity;
+    cartCount.textContent = totalQuantity;
 
-  if (cart.length === 0) {
+    if (cart.length === 0) {
 
-    cartItems.innerHTML = `
-      <p class="empty-cart">
-        Your bag is currently empty.
-      </p>
-    `;
+        cartItems.innerHTML = `
+            <p class="empty-cart">
+                Your bag is currently empty.
+            </p>
+        `;
 
-  } else {
+    } else {
 
-    cartItems.innerHTML = cart.map(item => `
+        cartItems.innerHTML = cart.map(item => `
 
-      <div class="cart-item">
+            <div class="cart-item">
 
-        <img src="${item.image}" alt="${item.name}">
+                <img src="${item.image}" alt="${item.name}">
 
-        <div>
+                <div>
+                    <h3>${item.name}</h3>
+                    <p>Size: ${item.size}</p>
+                    <p>Quantity: ${item.quantity}</p>
+                    <p>${formatPrice(item.price * item.quantity)}</p>
+                </div>
 
-          <h3>${item.name}</h3>
-          <p>Size: ${item.size}</p>
-          <p>Quantity: ${item.quantity}</p>
-          <p>${formatPrice(item.price * item.quantity)}</p>
+                <button
+                    type="button"
+                    class="remove-item"
+                    data-id="${item.id}"
+                    data-size="${item.size}">
+                    Remove
+                </button>
 
-        </div>
+            </div>
 
-        <button
-          type="button"
-          class="remove-item"
-          data-id="${item.id}"
-          data-size="${item.size}">
-          Remove
-        </button>
+        `).join("");
 
-      </div>
+    }
 
-    `).join("");
-
-  }
-
-  cartTotal.textContent = formatPrice(totalPrice);
+    cartTotal.textContent = formatPrice(totalPrice);
 
 }
 
 
 // ======================================
-// 14. REMOVE CART ITEM
+// 15. REMOVE BAG ITEM
 // ======================================
 
 if (cartItems) {
 
-  cartItems.addEventListener("click", function (event) {
+    cartItems.addEventListener("click", function (event) {
 
-    const button = event.target.closest(".remove-item");
+        const button = event.target.closest(".remove-item");
 
-    if (!button) return;
+        if (!button) return;
 
-    const productId = button.dataset.id;
-    const productSize = button.dataset.size;
+        const productId = button.dataset.id;
+        const productSize = button.dataset.size;
 
-    cart = cart.filter(item =>
-      !(item.id === productId && item.size === productSize)
-    );
+        cart = cart.filter(item =>
+            !(item.id == productId && item.size === productSize)
+        );
 
-    updateCart();
+        updateCart();
 
-  });
+    });
 
 }
 
 
 // ======================================
-// 15. OPEN AND CLOSE CART
+// 16. OPEN AND CLOSE BAG
 // ======================================
 
 if (cartButton) {
 
-  cartButton.addEventListener("click", function () {
+    cartButton.addEventListener("click", function () {
 
-    if (cartOverlay) {
-      cartOverlay.classList.add("open");
-    }
+        if (cartOverlay) {
+            cartOverlay.classList.add("open");
+        }
 
-  });
+    });
 
 }
 
 if (closeCart) {
 
-  closeCart.addEventListener("click", function () {
+    closeCart.addEventListener("click", function () {
 
-    if (cartOverlay) {
-      cartOverlay.classList.remove("open");
-    }
+        if (cartOverlay) {
+            cartOverlay.classList.remove("open");
+        }
 
-  });
+    });
 
 }
 
 if (cartOverlay) {
 
-  cartOverlay.addEventListener("click", function (event) {
+    cartOverlay.addEventListener("click", function (event) {
 
-    if (event.target === cartOverlay) {
-      cartOverlay.classList.remove("open");
-    }
+        if (event.target === cartOverlay) {
+            cartOverlay.classList.remove("open");
+        }
 
-  });
+    });
 
 }
 
 
 // ======================================
-// 16. PRODUCT CARD CLICK AND WISHLIST
+// 17. PRODUCT CARD CLICK AND WISHLIST
 // ======================================
 
 if (productSections) {
 
-  productSections.addEventListener("click", function (event) {
+    productSections.addEventListener("click", async function (event) {
 
-    // WISHLIST BUTTON
-    const wishlistButton = event.target.closest(".wishlist-icon");
+        // WISHLIST BUTTON
 
-    if (wishlistButton) {
+        const wishlistButton = event.target.closest(".wishlist-icon");
 
-      event.preventDefault();
-      event.stopPropagation();
+        if (wishlistButton) {
 
-      const productId = wishlistButton.dataset.id;
+            event.preventDefault();
+            event.stopPropagation();
 
-      const existingItem = wishlist.find(
-        item => item.id === productId
-      );
+            if (!requireLogin("wishlist")) return;
 
-      if (existingItem) {
+            const productId = wishlistButton.dataset.id;
 
-        wishlist = wishlist.filter(
-          item => item.id !== productId
-        );
+            const existingItem = wishlist.find(
+                item => item.id == productId
+            );
 
-        wishlistButton.textContent = "♡";
-        wishlistButton.classList.remove("saved");
+            try {
 
-      } else {
+                const formData = new FormData();
+                formData.append("product_id", productId);
 
-        const product = products.find(
-          item => item.id === productId
-        );
+                let response;
 
-        if (!product) return;
+                if (existingItem) {
 
-        wishlist.push({
-          id: product.id,
-          name: product.name,
-          price: getPrice(product),
-          image: product.image
-        });
+                    response = await fetch("remove_from_wishlist.php", {
+                        method: "POST",
+                        body: formData
+                    });
 
-        wishlistButton.textContent = "♥";
-        wishlistButton.classList.add("saved");
+                } else {
 
-      }
+                    response = await fetch("add_to_wishlist.php", {
+                        method: "POST",
+                        body: formData
+                    });
 
-      localStorage.setItem(
-        "pailaWishlist",
-        JSON.stringify(wishlist)
-      );
+                }
 
-      return;
-    }
+                const result = await response.json();
 
-    // VIEW PRODUCT DETAILS
-    const button = event.target.closest(".view-details");
-    const card = event.target.closest(".product-card");
+                if (!result.success) {
+                    alert(result.message);
+                    return;
+                }
 
-    if (button || card) {
+                if (existingItem) {
 
-      const cardElement = button
-        ? button.closest(".product-card")
-        : card;
+                    wishlist = wishlist.filter(
+                        item => item.id != productId
+                    );
 
-      if (cardElement) {
-        openProductDetails(cardElement.dataset.id);
-      }
+                    wishlistButton.textContent = "♡";
+                    wishlistButton.classList.remove("saved");
 
-    }
+                } else {
 
-  });
+                    const product = products.find(
+                        item => item.id == productId
+                    );
+
+                    if (!product) return;
+
+                    wishlist.push({
+                        id: product.id,
+                        name: product.name,
+                        price: getPrice(product),
+                        image: product.image
+                    });
+
+                    wishlistButton.textContent = "♥";
+                    wishlistButton.classList.add("saved");
+
+                }
+
+            } catch (error) {
+
+                console.error("Wishlist error:", error);
+                alert("Something went wrong. Please try again.");
+
+            }
+
+            return;
+        }
+
+        // VIEW PRODUCT DETAILS
+
+        const button = event.target.closest(".view-details");
+        const card = event.target.closest(".product-card");
+
+        if (button || card) {
+
+            const cardElement = button
+                ? button.closest(".product-card")
+                : card;
+
+            if (cardElement) {
+                openProductDetails(cardElement.dataset.id);
+            }
+
+        }
+
+    });
 
 }
 
 
 // ======================================
-// 17. INITIAL DISPLAY
+// 18. INITIAL DISPLAY
 // ======================================
 
-renderProducts();
+loadWishlist();
 updateCart();
 
 console.log("Total products:", products.length);

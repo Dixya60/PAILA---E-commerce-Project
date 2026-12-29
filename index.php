@@ -1,3 +1,32 @@
+<?php
+session_start();
+
+$isLoggedIn = isset($_SESSION['user_id']);
+
+require_once __DIR__ . '/config/database.php';
+
+// Get logged-in user's name, or show Guest
+$displayName = $_SESSION['username'] ?? 'Guest';
+
+$isLoggedIn = isset($_SESSION['user_id']);
+
+$sql = "SELECT * FROM products
+        WHERE id IN ('ridge', 'comfy', 'elegance', 'ease', 'red', 'classic')
+        ORDER BY FIELD(id, 'ridge', 'comfy', 'elegance', 'ease', 'red', 'classic')";
+
+$result = $conn->query($sql);
+
+if (!$result) {
+    die("Trending products loading failed: " . $conn->error);
+}
+
+$trendingProducts = [];
+
+while ($row = $result->fetch_assoc()) {
+    $trendingProducts[] = $row;
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,8 +37,8 @@
     <link rel="stylesheet" href="styleee.css">
 </head>
 
-
 <body>
+
     <!-- ================= NAVBAR ================= -->
     <header class="navbar">
 
@@ -23,47 +52,66 @@
             <a href="about.php">ABOUT US</a>
         </nav>
 
-       
+        <div class="nav-icons">
 
-  <div class="nav-icons">
+            <!-- WISHLIST -->
+            <a href="wishlist.php"
+               class="nav-icon"
+               data-tooltip="Wishlist"
+               onclick="return checkHomeLogin('wishlist');">
+                <span class="icon">♡</span>
+            </a>
 
-    <!-- WISHLIST -->
-    <a href="wishlist.php" class="nav-icon" data-tooltip="Wishlist">
-        <span class="icon">♡</span>
-    </a>
+            <!-- BAG -->
+            <a href="bag.php"
+               class="nav-icon"
+               data-tooltip="Bag"
+               onclick="return checkHomeLogin('bag');">
+                <span class="icon">🛒</span>
+            </a>
 
+            <!-- ACCOUNT -->
+            <div class="account-container">
 
-    <!-- CART -->
-    <a href="bag.php" class="nav-icon" data-tooltip="Add to Cart">
-        <span class="icon">🛒</span>
-    </a>
+                <button class="account-icon" id="accountIcon" data-tooltip="Account">
+                    👤
+                </button>
 
+                <div class="account-menu" id="accountMenu">
 
-    <!-- ACCOUNT -->
-    <div class="account-container">
+                    <?php if ($isLoggedIn): ?>
 
-        <button class="account-icon" id="accountIcon" data-tooltip="Account">
-            👤
-        </button>
+                        <a href="logout.php">Logout</a>
 
-        <div class="account-menu" id="accountMenu">
+                    <?php else: ?>
 
-            <a href="login.php">Login</a>
+                        <a href="login.php">Login</a>
+                        <a href="register.php">Register</a>
 
-            <a href="register.php">Register</a>
+                    <?php endif; ?>
+
+                </div>
+
+            </div>
 
         </div>
-
-    </div>
-
-</div>
 
     </header>
 
 
+    <!-- ================= WELCOME MESSAGE ================= -->
+    <section class="welcome-section">
+        <p class="welcome-message">
+            Welcome, <?php echo htmlspecialchars($displayName); ?> !
+        </p>
+    </section>
+
+
     <!-- ================= HERO ================= -->
     <section class="hero">
+
         <div class="hero-content">
+
             <p class="hero-top-text">
                 STEP INTO YOUR STYLE
             </p>
@@ -79,135 +127,74 @@
             <a href="shop.php" class="shop-btn">
                 SHOP NOW →
             </a>
-            
+
         </div>
+
     </section>
 
 
     <!-- ================= TRENDING ================= -->
     <section class="trending">
+
         <div class="trending-heading">
             <p>WHAT'S NEW</p>
             <h2>TRENDING NOW</h2>
         </div>
 
-
         <div class="products" id="trendingProducts">
-            <!-- PRODUCT 1 -->
-            <div class="product">
-                <div class="product-image">
-                    <img
-                        src="Images/boot_men.png" alt="PAILA Ridge Men's Boots"
-                    >
-                </div>
 
-                <div class="product-info">
-                    <div>
-                        <h3>PAILA RIDGE</h3>
-                        <p>Men's Boots</p>
-                    </div>
-                    <strong>Rs. 4,500</strong>
-                </div>
-            </div>
+            <?php foreach ($trendingProducts as $product): ?>
 
-
-            <!-- PRODUCT 2 -->
-            <div class="product">
-                <div class="product-image">
-                    <img
-                        src="Images/crocks.png" alt="PAILA Comfy Casual Clogs"
-                    >
-                </div>
-
-                <div class="product-info">
-                    <div>
-                        <h3>PAILA COMFY</h3>
-                        <p>Casual Clogs</p>
-                    </div>
-                    <strong>Rs. 2,500</strong>
-                </div>
-            </div>
-
-
-            <!-- PRODUCT 3 -->
-            <div class="product">
-                <div class="product-image">
-                    <img
-                        src="Images/lady_heel.png" alt="PAILA Elegance Women's Heels"
-                    >
-                </div>
-
-                <div class="product-info">
-                    <div>
-                        <h3>PAILA ELEGANCE</h3>
-                        <p>Women's Heels</p>
-                    </div>
-                    <strong>Rs. 3,800</strong>
-                </div>
-            </div>
-
-
-             <!-- PRODUCT 4 -->
-            <div class="product">
-
-                <div class="product-image">
-                    <img src="Images/slipper.png" alt="PAILA Ease Everyday Slippers">
-                </div>
-
-                <div class="product-info">
-                    <div>
-                        <h3>PAILA EASE</h3>
-                        <p>Everyday Slippers</p>
-                    </div>
-
-                    <strong>Rs. 1,800</strong>
-                </div>
-
-            </div>
-
-            <!-- PRODUCT 5 -->
                 <div class="product">
 
                     <div class="product-image">
-                        <img src="Images/redboot.png" alt="PAILA Red Ankle Boots">
+
+                        <img
+                            src="<?php echo htmlspecialchars($product['image']); ?>"
+                            alt="<?php echo htmlspecialchars($product['name']); ?>"
+                        >
+
+                        <!-- WISHLIST HEART -->
+                        <button
+                            type="button"
+                            class="wishlist-heart"
+                            data-product-id="<?php echo htmlspecialchars($product['id']); ?>"
+                            aria-label="Add to Wishlist">
+                            ♡
+                        </button>
+
                     </div>
 
                     <div class="product-info">
+
                         <div>
-                            <h3>PAILA RED</h3>
-                            <p>Ankle Boots</p>
+                            <h3>PAILA <?php echo htmlspecialchars($product['name']); ?></h3>
+                            <p><?php echo htmlspecialchars($product['category']); ?></p>
                         </div>
 
-                        <strong>Rs. 4,200</strong>
+                        <strong>
+                            Rs. <?php
+                                $price = (
+                                    isset($product['sale_price']) &&
+                                    $product['sale_price'] > 0
+                                )
+                                    ? $product['sale_price']
+                                    : $product['price'];
+
+                                echo number_format($price);
+                            ?>
+                        </strong>
+
                     </div>
 
                 </div>
 
-            
+            <?php endforeach; ?>
 
-             <!-- PRODUCT 6 -->
-            <div class="product">
-
-                <div class="product-image">
-                    <img src="Images/leather_shoe.png" alt="PAILA Classic Leather Shoes">
-                </div>
-
-                <div class="product-info">
-                    <div>
-                        <h3>PAILA CLASSIC</h3>
-                        <p>Leather Formal Shoes</p>
-                    </div>
-
-                    <strong>Rs. 4,800</strong>
-                </div>
-
-            </div>
-
-
-            <!--NEXT BUTTON -->
             <button class="next-btn">→</button>
+
         </div>
- 
+
     </section>
 
 
@@ -217,9 +204,11 @@
         <div class="footer-logo">
             PAILA
         </div>
+
         <p>Find Your Sole.</p>
+
         <div class="footer-links">
-            <P>CONTACT</P>
+            <p>CONTACT</p>
             <a href="#">INSTAGRAM</a>
             <a href="#">FACEBOOK</a>
             <a href="#">TIKTOK</a>
@@ -232,6 +221,13 @@
 
     </footer>
 
- <script src="script.js"></script>
+
+    <!-- LOGIN STATUS FOR JAVASCRIPT -->
+    <script>
+        window.PAILA_LOGGED_IN = <?php echo $isLoggedIn ? 'true' : 'false'; ?>;
+    </script>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
