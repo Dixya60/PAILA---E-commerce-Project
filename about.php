@@ -332,7 +332,7 @@ session_start();
 
                 <div>
                     <span>EMAIL</span>
-                    <p>hello@paila.com</p>
+                    <p>pailastore0@gmail.com</p>
                 </div>
 
                 <div>

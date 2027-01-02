@@ -171,7 +171,7 @@ function renderProducts(productList = products) {
 
                             <div class="product-details">
 
-                                <h3>${product.name}</h3>
+                                <h3><a href="product.php?id=${product.id}" style="color:inherit;text-decoration:none;">${product.name}</a></h3>
 
                                 <p class="product-category">
                                     ${product.category}
@@ -221,24 +221,36 @@ function renderProducts(productList = products) {
 
 function sortProductList() {
 
-    const sortedProducts = [...products];
+    const box = document.getElementById("searchProducts");
+    const word = box ? box.value.trim().toLowerCase() : "";
+
+    // keep only products matching the search word
+    const sortedProducts = products.filter(product =>
+        product.name.toLowerCase().includes(word) ||
+        product.category.toLowerCase().includes(word)
+    );
 
     const sortValue = sortProducts ? sortProducts.value : "featured";
 
     if (sortValue === "low") {
         sortedProducts.sort((a, b) => getPrice(a) - getPrice(b));
     }
-
     else if (sortValue === "high") {
         sortedProducts.sort((a, b) => getPrice(b) - getPrice(a));
     }
-
     else if (sortValue === "discount") {
         sortedProducts.sort((a, b) => getDiscount(b) - getDiscount(a));
     }
 
     renderProducts(sortedProducts);
+
+    if (sortedProducts.length === 0) {
+        productSections.innerHTML = "<p>No products found.</p>";
+    }
 }
+
+document.getElementById("searchProducts")
+    ?.addEventListener("input", sortProductList);
 
 if (sortProducts) {
     sortProducts.addEventListener("change", sortProductList);

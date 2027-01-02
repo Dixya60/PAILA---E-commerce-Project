@@ -204,7 +204,15 @@ while ($row = $result->fetch_assoc()) {
         </div>
 
     </section>
-
+    <section style="text-align:center; padding:40px 20px; background:#f4f1ec;">
+        <h2>Join our newsletter</h2>
+        <p>Get new arrivals and offers from PAILA.</p>
+        <form action="subscribe.php" method="POST">
+            <input type="email" name="email" placeholder="Your email" required
+                style="padding:10px; width:260px; max-width:100%;">
+            <button type="submit" style="padding:10px 20px;">Subscribe</button>
+        </form>
+    </section>
 
     <!-- ================= FOOTER ================= -->
     <footer>

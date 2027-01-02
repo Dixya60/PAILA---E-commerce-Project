@@ -84,6 +84,9 @@ $productData = array_map(function ($product) {
 
     <div class="shop-toolbar">
       <span id="productTotal">16 products</span>
+      <input type="search" id="searchProducts"
+       placeholder="Search shoes or category..."
+       style="padding:8px 12px; width:260px;">
       <label>
         Sort:
         <select id="sortProducts">
@@ -211,6 +214,5 @@ $productData = array_map(function ($product) {
 
 <script src="shop.js"></script>
 
-  <script src="shop.js"></script>
 </body>
 </html>

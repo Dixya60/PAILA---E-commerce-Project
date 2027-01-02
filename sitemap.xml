@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://localhost/E-commerce/index.php</loc></url>
+  <url><loc>https://localhost/E-commerce/shop.php</loc></url>
+  <url><loc>https://localhost/E-commerce/about.php</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=belle</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=breeze</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=citywalk</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=classic</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=comfy</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=daylight</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=ease</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=elegance</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=grace</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=luna</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=motion</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=red</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=ridge</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=softstep</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=urban</loc></url>
+  <url><loc>https://localhost/E-commerce/product.php?id=urbanx</loc></url>
+</urlset>

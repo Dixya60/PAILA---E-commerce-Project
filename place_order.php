@@ -154,7 +154,7 @@ try {
 
     $stmt = $conn->prepare($sql);
 
-    foreach ($items as $item) {
+        foreach ($items as $item) {
 
         $product_id = $item['product_id'];
         $product_name = $item['name'];
@@ -162,8 +162,21 @@ try {
         $unit_price = $item['unit_price'];
         $quantity = (int) $item['quantity'];
 
+        // reduce stock only if enough is left
+        $stockStmt = $conn->prepare(
+            "UPDATE products SET stock = stock - ?
+             WHERE id = ? AND stock >= ?"
+        );
+        $stockStmt->bind_param("isi", $quantity, $product_id, $quantity);
+        $stockStmt->execute();
+
+        if ($stockStmt->affected_rows === 0) {
+            throw new Exception("Not enough stock for " . $product_name, 1);
+        }
+        $stockStmt->close();
+
         $stmt->bind_param(
-            "iissdi",
+            "isssdi",
             $order_id,
             $product_id,
             $product_name,
@@ -279,7 +292,8 @@ try {
 
     error_log($e->getMessage());
 
-    die("Order could not be placed. Please try again.");
+    die($e->getCode() === 1 ? $e->getMessage()
+    : "Order could not be placed. Please try again.");
 }
 
 ?>
